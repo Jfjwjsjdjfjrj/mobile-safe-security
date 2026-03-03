@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hacker Birthday Prank 😈</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    font-family: monospace;
+}
+
+#hackerScreen {
+    position: fixed;
+    inset: 0;
+    background: black;
+    color: #00ff00;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.glitch {
+    font-size: 22px;
+    animation: blink 0.9s infinite alternate;
+}
+
+@keyframes blink {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+#mainContent {
+    display: none;
+}
+
+.slide { display: none; }
+
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    width: 95%;
+    max-width: 400px;
+    margin: auto;
+    text-align: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 😂 Funny Sound -->
+<audio id="funnySound" preload="auto" playsinline>
+    <source src="faaa.mp3" type="audio/mp3">
+</audio>
+
+<!-- 🎵 Birthday Music -->
+<audio id="bgMusic" preload="auto" loop playsinline>
+    <source src="saal_bar_me_sabse.mp3" type="audio/mp3">
+</audio>
+
+<!-- 💀 Hacker Prank Screen -->
+<div id="hackerScreen">
+    <div class="glitch">⚠ SYSTEM HACKED ⚠</div>
+    <p>Accessing MANAV PATEL's Secret Files...</p>
+    <p>Injecting Virus... ███████ 99%</p>
+    <button onclick="startPrank()" class="mt-6 bg-green-500 px-6 py-3 rounded text-black font-bold">
+        STOP VIRUS click me - NOW 😨
+    </button>
+</div>
+
+<!-- 🎉 Real Surprise Content -->
+<div id="mainContent" class="flex items-center justify-center min-h-screen bg-pink-500 p-4">
+    <div class="card">
+        <h1 class="text-2xl font-bold">😂 HAPPY BIRTHDAY MANAV 😂</h1>
+        <p class="mt-3">Bro relax 😎 Your phone is NOT hacked!</p>
+        <p>You are just getting older 🤣</p>
+
+        <div class="mt-4">
+            <img class="slide rounded-xl w-full" src="MANAV.jpeg">
+<img class="slide rounded-xl w-full" src="Screenshot_2026-03-03-09-40-16-45_6012fa4d4ddec268fc5c7112cbb265e7.jpg">
+<img class="slide rounded-xl w-full" src="IMG_20231120_100550.jpg">
+        </div>
+
+        <div class="mt-4 text-3xl">🎉🎂🎊</div>
+    </div>
+</div>
+
+<script>
+let slideIndex = 0;
+
+function showSlides() {
+    let slides = document.getElementsByClassName("slide");
+    for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+    }
+    slideIndex++;
+    if (slideIndex > slides.length) { slideIndex = 1; }
+    slides[slideIndex - 1].style.display = "block";
+    setTimeout(showSlides, 2000);
+}
+
+function startPrank() {
+    // 📳 Vibration (mobile only)
+    if (navigator.vibrate) {
+        navigator.vibrate([300, 100, 300, 100, 500]);
+    }
+
+    // 😂 Funny sound (mobile only)
+    let funny = document.getElementById("funnySound");
+    funny.play();
+
+    // Switch screen after 1 sec
+    setTimeout(() => {
+        document.getElementById("hackerScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "flex";
+
+        document.body.style.background = "#ff4da6";
+
+        document.getElementById("bgMusic").play();
+        showSlides();
+
+        confetti({
+            particleCount: 400,
+            spread: 160,
+            origin: { y: 0.6 }
+        });
+
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
